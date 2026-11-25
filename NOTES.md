@@ -265,6 +265,16 @@ User asked to pause the GitHub Pages work and bring in the old repo
   Stretch, Window Effect, Aperture Reel, Orbit Gallery, Chromadrift, Cascade Deck, Pegline.
 - Note: main bundle grew to ~717 kB (all component sources are bundled); split it later.
 
+### 2026-11-25 — Netlify zip (static version)
+GitHub Pages kept serving the raw source (Pages Source stayed "Deploy from a branch"; React/TS must
+be built first). User chose to deploy on Netlify by hand.
+- `netlify.toml` now holds the static build (build:pages, publish dist, VITE_STATIC=1, BASE_PATH=/,
+  SITE_URL) instead of the unused Render proxy; `netlify/` placeholder folder removed.
+- Export writes `robots.txt` when served at the domain root.
+- Built with SITE_URL=https://uicomponents.netlify.app: 47 pages + 404 + sitemap + robots, assets at /.
+  Tested through a local Netlify-like server: home, Pegline (16 photos, full width), menu, no console errors.
+- Zips in `release/` (git-ignored): the ready site (drop on Netlify) and the source (git archive).
+
 ## Next up (pick from ROADMAP.md)
 - GitHub Pages: paused by the user (Actions looked disabled on the repo)
 - Review names/descriptions of the 18 imported components; consider lazy-loading component sources

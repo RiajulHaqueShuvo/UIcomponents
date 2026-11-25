@@ -50,6 +50,10 @@ await writeFile(join(dist, '404.html'), notFound!.html);
 await writeFile(join(dist, 'sitemap.xml'), xml);
 // Jekyll would hide files starting with "_"; we publish plain files.
 await writeFile(join(dist, '.nojekyll'), '');
+// robots.txt only counts at the domain root (Netlify, own domain), not under a GitHub Pages sub-path.
+if (!config.basePath) {
+  await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`);
+}
 
 db.close();
 rmSync(dataDir, { recursive: true, force: true });

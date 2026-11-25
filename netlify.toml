@@ -1,18 +1,29 @@
-# Netlify = free *.netlify.app address in front of the Render server.
-# Netlify builds nothing: it forwards every request to Render and signs it
-# (X-Nf-Sign, made with the UIC_PROXY_SECRET variable set in Netlify).
-# The Render server checks that signature (PROXY_SIGNATURE_SECRET, same value).
+# Netlify: static version of the site (built-in library, palette, Customize demo).
+# Used when the site is connected to GitHub in Netlify. For a drag-and-drop deploy,
+# upload the built `dist` folder instead (npm run build:pages with the variables below).
+#
+# The admin panel and uploaded content need the Node server (see ADMIN.md §5); they are
+# not part of this static build.
 
 [build]
-  publish = "netlify"
-  command = "echo 'Proxy only: nothing to build'"
+  command = "npm run build:pages"
+  publish = "dist"
 
 [build.environment]
   NODE_VERSION = "24"
+  VITE_STATIC = "1"
+  BASE_PATH = "/"
+  # Change to your real Netlify address (or own domain) for correct SEO links.
+  SITE_URL = "https://uicomponents.netlify.app"
 
-[[redirects]]
-  from = "/*"
-  to = "RENDER_URL/:splat"
-  status = 200
-  force = true
-  signed = "UIC_PROXY_SECRET"
+# Hashed build files never change: cache them for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
