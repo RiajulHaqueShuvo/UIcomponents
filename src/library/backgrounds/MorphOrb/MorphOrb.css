@@ -1,0 +1,154 @@
+.morph-orb {
+  --mo-1: #8b5cf6;
+  --mo-2: #ec4899;
+  --mo-3: #22d3ee;
+  --mo-speed: 12s;
+  --mo-size: 60;
+  --mo-x: 0px;
+  --mo-y: 0px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 120%, color-mix(in srgb, var(--mo-1) 18%, #07070a), #07070a 60%);
+  isolation: isolate;
+  container-type: size;
+}
+
+.morph-orb__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  translate: var(--mo-x) var(--mo-y);
+  transition: translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.morph-orb__orb,
+.morph-orb__halo {
+  grid-area: 1 / 1;
+  width: calc(var(--mo-size) * 1cqmin);
+  aspect-ratio: 1;
+}
+
+/* The blob: border-radius keeps changing, so the outline melts from shape to shape. */
+.morph-orb__orb {
+  position: relative;
+  overflow: hidden;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  background: var(--mo-1);
+  box-shadow:
+    inset 0 0 40px rgba(255, 255, 255, 0.25),
+    inset -20px -30px 60px rgba(0, 0, 0, 0.35);
+  animation:
+    morph-orb-shape var(--mo-speed) ease-in-out infinite alternate,
+    morph-orb-turn calc(var(--mo-speed) * 2) linear infinite;
+}
+
+/* Colours swirl inside the blob. */
+.morph-orb__swirl {
+  position: absolute;
+  inset: -25%;
+  background: conic-gradient(from 0deg, var(--mo-1), var(--mo-2), var(--mo-3), var(--mo-1));
+  filter: blur(18px);
+  animation: morph-orb-turn calc(var(--mo-speed) * 0.75) linear infinite reverse;
+}
+
+.morph-orb__gloss {
+  position: absolute;
+  left: 16%;
+  top: 12%;
+  width: 40%;
+  height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), transparent);
+  filter: blur(6px);
+  animation: morph-orb-turn calc(var(--mo-speed) * 2) linear infinite reverse; /* stays put while the orb turns */
+  transform-origin: 85% 130%;
+}
+
+.morph-orb__halo {
+  border-radius: 50%;
+  background: conic-gradient(from 90deg, var(--mo-2), var(--mo-3), var(--mo-1), var(--mo-2));
+  filter: blur(60px);
+  opacity: 0.55;
+  scale: 1.25;
+  animation: morph-orb-breathe calc(var(--mo-speed) * 0.5) ease-in-out infinite alternate;
+}
+
+/* Fine film grain over everything. */
+.morph-orb__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.morph-orb__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #fff;
+}
+
+.morph-orb__eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.morph-orb__title {
+  margin: 0;
+  font-size: clamp(2rem, 7cqmin, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+  mix-blend-mode: plus-lighter;
+}
+
+@keyframes morph-orb-shape {
+  0% {
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  }
+  33% {
+    border-radius: 63% 37% 41% 59% / 58% 36% 64% 42%;
+  }
+  66% {
+    border-radius: 38% 62% 55% 45% / 62% 58% 42% 38%;
+  }
+  100% {
+    border-radius: 55% 45% 36% 64% / 44% 63% 37% 56%;
+  }
+}
+
+@keyframes morph-orb-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes morph-orb-breathe {
+  to {
+    scale: 1.45;
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-orb__orb,
+  .morph-orb__swirl,
+  .morph-orb__gloss,
+  .morph-orb__halo {
+    animation: none;
+  }
+  .morph-orb__stage {
+    transition: none;
+  }
+}

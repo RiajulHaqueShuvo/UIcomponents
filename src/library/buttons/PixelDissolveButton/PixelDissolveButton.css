@@ -1,0 +1,131 @@
+.pixel-dissolve-button {
+  --pdb-color: #6366f1;
+  --pdb-size: 8px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 15px 34px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--pdb-color);
+  box-shadow: 0 12px 30px -12px var(--pdb-color);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.15s;
+}
+
+.pixel-dissolve-button:hover {
+  box-shadow: 0 16px 36px -10px var(--pdb-color);
+}
+
+.pixel-dissolve-button:active {
+  transform: scale(0.97);
+}
+
+.pixel-dissolve-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Both labels share one grid cell, so the button keeps its size. */
+.pixel-dissolve-button__label {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.pixel-dissolve-button__label--done {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* While the pixels are out the real button is see-through: the pixels ARE the button. */
+.pixel-dissolve-button--out,
+.pixel-dissolve-button--in {
+  background-color: transparent;
+  box-shadow: none;
+  pointer-events: none;
+  transition: none; /* hand over to the pixels at once, or the solid button shows behind them */
+}
+
+.pixel-dissolve-button--out .pixel-dissolve-button__label:not(.pixel-dissolve-button__label--done) {
+  opacity: 0;
+  transition-duration: 0.15s;
+}
+
+.pixel-dissolve-button--in .pixel-dissolve-button__label:not(.pixel-dissolve-button__label--done),
+.pixel-dissolve-button--done .pixel-dissolve-button__label:not(.pixel-dissolve-button__label--done) {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.pixel-dissolve-button--in .pixel-dissolve-button__label--done {
+  opacity: 0;
+}
+
+.pixel-dissolve-button--done .pixel-dissolve-button__label--done {
+  opacity: 1;
+  transform: none;
+}
+
+.pixel-dissolve-button--done {
+  background-color: color-mix(in srgb, var(--pdb-color) 55%, #10b981);
+}
+
+.pixel-dissolve-button__pixels {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.pixel-dissolve-button__pixels i {
+  position: absolute;
+  width: var(--pdb-size);
+  height: var(--pdb-size);
+  background: var(--pdb-color);
+  opacity: 0;
+}
+
+.pixel-dissolve-button--out .pixel-dissolve-button__pixels i {
+  animation: pixel-dissolve-button-out 0.65s var(--d) cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+
+.pixel-dissolve-button--in .pixel-dissolve-button__pixels i {
+  background: color-mix(in srgb, var(--pdb-color) 55%, #10b981);
+  animation: pixel-dissolve-button-in 0.65s calc(0.4s - var(--d)) cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+.pixel-dissolve-button--done .pixel-dissolve-button__pixels {
+  display: none;
+}
+
+@keyframes pixel-dissolve-button-out {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(45deg);
+  }
+}
+
+@keyframes pixel-dissolve-button-in {
+  0% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(-45deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

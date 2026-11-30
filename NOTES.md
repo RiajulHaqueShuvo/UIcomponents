@@ -275,6 +275,33 @@ be built first). User chose to deploy on Netlify by hand.
   Tested through a local Netlify-like server: home, Pegline (16 photos, full width), menu, no console errors.
 - Zips in `release/` (git-ignored): the ready site (drop on Netlify) and the source (git archive).
 
+### 2026-11-30 — 10 new components (ideas from 21st.dev)
+User linked 21st.dev (community component site, thousands of entries) and picked a batch of 10.
+Own code throughout: only the general idea of each was taken; no code, text, names or images copied.
+Demo content is our own (Bornoayan-style orders, sarees, Chattogram).
+- UI: **Kanban Board** (HTML5 drag-and-drop with drop marker, ←/→ keyboard moves, add card,
+  progress from "done" columns, live region), **Notification Stack** (stacked → list on hover/click,
+  dismiss, clear, optional demo feed), **Order Tracking** (vertical timeline, rail fills to the current
+  step, glowing current node), **Pricing Toggle** (springy monthly/yearly switch, prices tween,
+  highlighted plan, any currency).
+- Cards: **Wallet Card** (3D tilt + shine, flip to back, last 4 digits only), **Weather Widget**
+  (CSS-drawn animated sun/cloud/rain/storm/snow, sky-coloured background, °C/°F, hourly strip),
+  **Music Player Card** (spinning vinyl, EQ bars, seek slider with keys, like, playlist; real audio
+  with `src`, silent demo clock without).
+- **Pixel Dissolve Button** (button breaks into pixels from the click point and rebuilds with a done
+  label; pixel count capped at 480), **Morph Orb** background (border-radius morph + swirling conic
+  colours + halo + grain, follows pointer, pure CSS), **Slice Rise Text** (letters assemble from rising strips).
+- All have Customize controls, props tables, usage, `prefers-reduced-motion` handling, isNew badge.
+  Library 45 → 55.
+- Tests: typecheck + build; browser: Kanban (arrow move keeps focus, drag between columns, progress
+  29% → 43%, add card adds exactly one), Notification Stack hover expand + demo feed, Music Player timer
+  + next track, Pixel button phases idle→out→in→done→idle and scatter frame, Pricing yearly totals and
+  prices ($9 → $7.20), Customize on Weather (storm + generated code), screenshots of all 10, no console errors.
+- Fixes found while testing: Pricing price tween now has a timeout fallback (rAF pauses in background
+  tabs); Pixel button drops its background instantly when the pixels take over.
+- Note: the browser pane was hidden, so CSS animations were checked by jumping their time forward.
+  Main bundle is now ~854 kB: code-splitting per component is the next technical task.
+
 ## Next up (pick from ROADMAP.md)
 - GitHub Pages: paused by the user (Actions looked disabled on the repo)
 - Review names/descriptions of the 18 imported components; consider lazy-loading component sources

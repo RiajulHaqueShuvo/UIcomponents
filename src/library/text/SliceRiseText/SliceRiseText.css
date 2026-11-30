@@ -1,0 +1,59 @@
+.slice-rise-text {
+  --srt-color: #fafafa;
+  --srt-flash: #a78bfa;
+  --srt-dur: 0.7s;
+  margin: 0;
+  color: var(--srt-color);
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.slice-rise-text__word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.slice-rise-text__char {
+  position: relative;
+  display: inline-block;
+  /* Hides the bands while they're below the letter. */
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  vertical-align: top;
+}
+
+/* Invisible copy that gives the letter its width and height. */
+.slice-rise-text__ghost {
+  visibility: hidden;
+}
+
+.slice-rise-text__slice {
+  position: absolute;
+  inset: 0 0 0.08em 0;
+  transform: translateY(var(--srt-from));
+  animation: slice-rise-text-up var(--srt-dur) cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes slice-rise-text-up {
+  0% {
+    transform: translateY(var(--srt-from));
+    color: var(--srt-flash);
+  }
+  70% {
+    color: var(--srt-flash);
+  }
+  100% {
+    transform: none;
+    color: var(--srt-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slice-rise-text__slice {
+    animation: none;
+    transform: none;
+  }
+}

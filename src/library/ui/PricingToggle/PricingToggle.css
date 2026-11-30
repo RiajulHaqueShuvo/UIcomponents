@@ -1,0 +1,230 @@
+.pricing-toggle {
+  --pt-accent: #8b5cf6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  width: min(860px, 100%);
+  color: #e4e4e7;
+}
+
+.pricing-toggle__switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 99px;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pricing-toggle__pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 99px;
+  background: var(--pt-accent);
+  box-shadow: 0 6px 20px -6px var(--pt-accent);
+  transition: transform 0.45s cubic-bezier(0.5, 1.6, 0.4, 1);
+}
+
+.pricing-toggle__pill--right {
+  transform: translateX(100%);
+}
+
+.pricing-toggle__switch button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 120px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: #a1a1aa;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.pricing-toggle__switch button[aria-checked='true'] {
+  color: #fff;
+}
+
+.pricing-toggle__switch button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.pricing-toggle__save {
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: #34d399;
+  color: #052e1c;
+  font-size: 0.68rem;
+}
+
+.pricing-toggle__plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.pricing-toggle__plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  border-radius: 20px;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  transition:
+    transform 0.3s,
+    border-color 0.3s;
+}
+
+.pricing-toggle__plan:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.pricing-toggle__plan--hot {
+  background:
+    radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--pt-accent) 22%, transparent), transparent 70%),
+    #18181b;
+  border-color: color-mix(in srgb, var(--pt-accent) 60%, transparent);
+  box-shadow: 0 20px 50px -24px var(--pt-accent);
+}
+
+.pricing-toggle__ribbon {
+  position: absolute;
+  top: -11px;
+  right: 18px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--pt-accent);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.pricing-toggle__name {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.pricing-toggle__blurb {
+  margin: 4px 0 16px;
+  color: #a1a1aa;
+  font-size: 0.8rem;
+}
+
+.pricing-toggle__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+}
+
+.pricing-toggle__amount {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-toggle__currency {
+  margin-right: 2px;
+  font-size: 1.2rem;
+  vertical-align: 0.9em;
+  color: #a1a1aa;
+}
+
+.pricing-toggle__per {
+  color: #71717a;
+  font-size: 0.8rem;
+}
+
+.pricing-toggle__billed {
+  margin: 4px 0 18px;
+  min-height: 1.2em;
+  color: #71717a;
+  font-size: 0.75rem;
+}
+
+.pricing-toggle__features {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+}
+
+.pricing-toggle__features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pricing-toggle__features svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pt-accent) 20%, transparent);
+  fill: none;
+  stroke: var(--pt-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pricing-toggle__cta {
+  margin-top: auto;
+  padding: 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: #e4e4e7;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.pricing-toggle__cta:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pricing-toggle__plan--hot .pricing-toggle__cta {
+  border-color: var(--pt-accent);
+  background: var(--pt-accent);
+  color: #fff;
+}
+
+.pricing-toggle__plan--hot .pricing-toggle__cta:hover {
+  background: color-mix(in srgb, var(--pt-accent) 85%, #fff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-toggle__pill,
+  .pricing-toggle__plan {
+    transition: none;
+  }
+}
