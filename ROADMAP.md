@@ -123,6 +123,7 @@ Steps
 ## Phase 2c — 10 new components, ideas from 21st.dev (✅ 2026-11-30)
 - ✅ Kanban Board, Notification Stack, Order Tracking, Pricing Toggle, Wallet Card, Weather Widget,
   Music Player Card, Pixel Dissolve Button, Morph Orb, Slice Rise Text (React, own code)
+- ✅ Runway Lookbook (2026-12-15)
 - ⏳ HTML/CSS/JS versions where useful; code-split component sources
 
 ## Phase 5 — More content (⏳)

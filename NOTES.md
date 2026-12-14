@@ -302,6 +302,20 @@ Demo content is our own (Bornoayan-style orders, sarees, Chattogram).
 - Note: the browser pane was hidden, so CSS animations were checked by jumping their time forward.
   Main bundle is now ~854 kB: code-splitting per component is the next technical task.
 
+### 2026-12-15 — Runway Lookbook + "no games" rule
+- Rule from the user: games (e.g. CTG Rush) never go into UIComponents. Checked: no game files or
+  mentions in the repo; CTG Rush lives in its own folder/repo.
+- New **Runway Lookbook** (Sliders & Galleries, React), idea from a 21st.dev community design, own code.
+  Scroll (snap per look), ↑/↓ keys or buttons: each outfit walks to the front (grows, fades out), the
+  queue behind is smaller, blurred and to the left. Odometer-style look number, caption, and a
+  "Shop the look" column (items, ৳ prices, add buttons, full-look total) that animates per look.
+  Uses six Bornoayan saree/lehenga photos in arch frames on a lit runway floor
+  (`public/showcase/runway-lookbook/look-1..6.jpg`, 640 px, 516 KB total).
+  Phone layout: heading kept, paragraph/caption hidden, compact names-and-prices strip.
+- Tests: build; browser desktop: scroll to look 3, Next → look 4, ↑ → look 3, number 21→23→24→23,
+  items and totals update, mid-scroll walk-out frame; phone (375 px): everything inside the 360 px
+  preview after removing a 440 px min-height that cut it off. No console errors.
+
 ## Next up (pick from ROADMAP.md)
 - GitHub Pages: paused by the user (Actions looked disabled on the repo)
 - Review names/descriptions of the 18 imported components; consider lazy-loading component sources

@@ -1,0 +1,413 @@
+.runway-lookbook {
+  --rl-accent: #b4232c;
+  --rl-ink: #1c1917;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  background: #f4f1ec;
+  color: var(--rl-ink);
+  font-family: inherit;
+  text-align: left;
+  overflow: hidden;
+}
+
+.runway-lookbook__main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Scrolling happens here; the stage inside stays put (sticky). */
+.runway-lookbook__scroller {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.runway-lookbook__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.runway-lookbook__scroller:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--rl-accent);
+}
+
+.runway-lookbook__stage {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(70% 60% at 55% 40%, #ffffff, #ece7df 70%);
+}
+
+.runway-lookbook__track {
+  pointer-events: none;
+}
+
+/* Positioned against the scroller itself, so top: 70% = one step of scrolling. */
+.runway-lookbook__snap {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+  pointer-events: none;
+}
+
+/* A soft lit floor that fades into the distance. */
+.runway-lookbook__floor {
+  position: absolute;
+  inset: 55% -10% 0;
+  background:
+    radial-gradient(60% 50% at 52% 70%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(#e7e1d8, #d9d2c7);
+  transform: perspective(500px) rotateX(55deg);
+  transform-origin: 50% 100%;
+}
+
+.runway-lookbook__intro {
+  position: absolute;
+  top: 6%;
+  left: 5%;
+  z-index: 70;
+  max-width: 300px;
+}
+
+.runway-lookbook__season {
+  margin: 0 0 10px;
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.runway-lookbook__text {
+  margin: 0;
+  color: #57534e;
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.runway-lookbook__models {
+  position: absolute;
+  inset: 0;
+}
+
+.runway-lookbook__model {
+  position: absolute;
+  left: 58%;
+  bottom: 7%;
+  height: 74%;
+  aspect-ratio: 640 / 1139;
+  margin: 0;
+  transform-origin: 50% 100%;
+  will-change: transform, filter, opacity;
+  transition:
+    transform 0.25s ease-out,
+    filter 0.25s ease-out,
+    opacity 0.25s ease-out;
+}
+
+/* Arch-topped frame, like a doorway onto the runway. */
+.runway-lookbook__model img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px 999px 14px 14px;
+  box-shadow: 0 28px 40px -26px rgba(28, 25, 23, 0.55);
+  user-select: none;
+}
+
+.runway-lookbook__shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -5%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(28, 25, 23, 0.35), transparent);
+  z-index: -1;
+}
+
+.runway-lookbook__foot {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 5%;
+  z-index: 70;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 6px 16px;
+  pointer-events: none;
+}
+
+.runway-lookbook__look {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.runway-lookbook__digits {
+  display: inline-flex;
+}
+
+.runway-lookbook__digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.runway-lookbook__digit > span {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.runway-lookbook__caption {
+  grid-column: 1;
+  margin: 0;
+  max-width: 320px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rl-ink);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: runway-lookbook-fade 0.5s ease both;
+}
+
+.runway-lookbook__nav {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  pointer-events: auto;
+}
+
+.runway-lookbook__nav button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rl-ink);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--rl-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.runway-lookbook__nav button:hover:not(:disabled) {
+  background: var(--rl-ink);
+  color: #fff;
+}
+
+.runway-lookbook__nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.runway-lookbook__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Shop column ---------- */
+
+.runway-lookbook__shop {
+  display: flex;
+  flex-direction: column;
+  width: clamp(170px, 26%, 240px);
+  padding: 18px 16px;
+  border-left: 1px solid rgba(28, 25, 23, 0.12);
+  background: #fbfaf7;
+  overflow-y: auto;
+}
+
+.runway-lookbook__shop-title {
+  margin: 0 0 14px;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #78716c;
+}
+
+.runway-lookbook__shop ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.runway-lookbook__shop li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  animation: runway-lookbook-item 0.55s calc(var(--k) * 0.08s) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.runway-lookbook__thumb {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  background-color: #ece7df;
+  background-size: 140%;
+  background-repeat: no-repeat;
+}
+
+.runway-lookbook__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.runway-lookbook__item-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.runway-lookbook__price {
+  color: #57534e;
+  font-size: 0.72rem;
+}
+
+.runway-lookbook__add {
+  align-self: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(28, 25, 23, 0.3);
+  border-radius: 50%;
+  background: none;
+  color: var(--rl-ink);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.runway-lookbook__add:hover,
+.runway-lookbook__add:focus-visible {
+  border-color: var(--rl-accent);
+  background: var(--rl-accent);
+  color: #fff;
+  outline: none;
+}
+
+.runway-lookbook__total {
+  margin: auto 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(28, 25, 23, 0.12);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #78716c;
+}
+
+.runway-lookbook__total strong {
+  float: right;
+  color: var(--rl-accent);
+  letter-spacing: 0;
+}
+
+@keyframes runway-lookbook-item {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes runway-lookbook-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Narrow screens: the shop column moves under the runway. */
+@media (max-width: 640px) {
+  .runway-lookbook {
+    flex-direction: column;
+  }
+  .runway-lookbook__main {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  /* Room for the model: keep the heading, drop the paragraph and the caption. */
+  .runway-lookbook__text,
+  .runway-lookbook__caption {
+    display: none;
+  }
+  .runway-lookbook__model {
+    left: 64%;
+    bottom: 9%;
+    height: 70%;
+  }
+  .runway-lookbook__look {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 1.7rem;
+  }
+  .runway-lookbook__look-word {
+    font-size: 0.75rem;
+  }
+  .runway-lookbook__shop {
+    flex: none;
+    width: auto;
+    padding: 12px 14px;
+    border-left: 0;
+    border-top: 1px solid rgba(28, 25, 23, 0.12);
+  }
+  .runway-lookbook__shop ul {
+    flex-direction: row;
+  }
+  .runway-lookbook__shop li {
+    flex: 1;
+    min-width: 0;
+  }
+  /* A compact strip: names and prices only. */
+  .runway-lookbook__shop-title,
+  .runway-lookbook__thumb,
+  .runway-lookbook__total {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runway-lookbook__model,
+  .runway-lookbook__digit > span {
+    transition: none;
+  }
+  .runway-lookbook__shop li,
+  .runway-lookbook__caption {
+    animation: none;
+  }
+}
